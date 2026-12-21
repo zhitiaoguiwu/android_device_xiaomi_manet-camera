@@ -19,8 +19,11 @@ from previously extracted blobs.
 The patches target MiuiCamera 6.7.000620.4 (670006204). They select
 Android runtime permissions when Security Center is missing, set the
 camera client name in both request builders and the MIVI receiver, and
-skip the LUT write probe when MiSys is absent. The build signs MiuiCamera
-with the platform certificate and assigns a dedicated SELinux domain.
+skip the LUT write probe when MiSys is absent. MIVI registers its cloud observer
+only when Android can resolve the HyperOS CloudSettings provider.
+
+The build signs MiuiCamera with the platform certificate and assigns
+a dedicated SELinux domain.
 
 On a firmware update, recheck the smali targets and both JNI calls to
 `lockImageFromBuffer`. OS4 passes a final false argument that the

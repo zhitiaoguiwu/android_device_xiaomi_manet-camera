@@ -1,0 +1,32 @@
+diff --git a/smali/t3/e.smali b/smali/t3/e.smali
+--- a/smali/t3/e.smali
++++ b/smali/t3/e.smali
+@@ -542,10 +542,28 @@
+     invoke-static {}, Lt3/b;->b()Z
+ 
+     move-result v0
+ 
+     if-nez v0, :cond_1
++
++    invoke-static {}, Lcom/xiaomi/camera/basic/Global;->getApplication()Landroid/app/Application;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/app/Application;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v0
++
++    const-string v1, "com.android.settings.cloud.CloudSettings"
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageManager;->resolveContentProvider(Ljava/lang/String;I)Landroid/content/pm/ProviderInfo;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_1
+ 
+     sget-object v0, Lt3/e;->d:Ljava/util/concurrent/atomic/AtomicBoolean;
+ 
+     const/4 v1, 0x0
+ 
