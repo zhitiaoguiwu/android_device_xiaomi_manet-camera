@@ -1,16 +1,13 @@
-# Xiaomi 14 (houji) — OS3.0.307.0.WNCCNXM
+# Redmi K70 Pro (manet) — OS4.0.2.0.XNMCNXM
 
 # Camera app
 product/priv-app/MiuiCamera/MiuiCamera.apk:system/priv-app/MiuiCamera/MiuiCamera.apk
 
 # Camera device features
-product/etc/device_features/houji.xml
+product/etc/device_features/manet.xml
 
 # App-side camera and post-processing libraries
 system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so
 system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so
 system_ext/lib64/libmicampostproc_client.so:system/lib64/libmicampostproc_client.so
 system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so:system/lib64/vendor.xiaomi.hardware.campostproc@1.0.so;MODULE_SUFFIX=_system
-
-# Camera provider
-odm/bin/hw/vendor.qti.camera.provider-service_64:odm/bin/hw/houji-camera/vendor.qti.camera.provider-service_64;MODULE_SUFFIX=_houji_camera

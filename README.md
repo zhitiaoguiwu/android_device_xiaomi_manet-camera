@@ -1,47 +1,34 @@
-# Xiaomi 14 camera
+# Redmi K70 Pro (manet) camera for LineageOS 24
 
-Place this tree at `device/xiaomi/houji-camera` in the Android checkout.
-Run the extraction from that directory with the unpacked stock firmware:
+Place this repository at `device/xiaomi/manet-camera` next to the manet
+device tree. From the Android checkout, run
 
 ```sh
-./extract-files.py ~/Downloads/houji-ota_full-OS3.0.307.0.WNCCNXM-user-16.0-8f4e9f2429/
+cd device/xiaomi/manet-camera
+./extract-files.py ~/jiebao/manet-ota_full-OS4.0.2.0.XNMCNXM-user-17.0-2cb390af38
 ```
 
-This generates `vendor/xiaomi/houji-camera`. The houji product picks up the
-camera when both trees are present. The APK fixups were tested with MiuiCamera
-6.4.000430.0 from OS3.0.307.0.WNCCNXM. When updating firmware, verify that
-the APK patches still apply. The extraction uses the stock camera APK, the
-houji feature profile, four app-side libraries, and the provider executable,
-listed in `proprietary-files.txt`.
-The existing device camera HAL remains in place.
+The script generates `vendor/xiaomi/manet-camera` with the camera APK,
+the manet feature profile and four arm64 libraries. The matching manet
+device tree includes the product and SELinux configuration when both
+trees are present. Run `./setup-makefiles.py` to regenerate build files
+from previously extracted blobs.
 
-The optional camera product also installs `product/etc/media_codecs_c2.xml`.
-It restores the Qualcomm Dolby Vision encoder entry from the houji firmware
-without replacing the existing vendor codec configuration or libraries.
+## Compatibility
 
-The app uses Android runtime permissions on AOSP. It only attempts the
-HyperOS LUT-storage probe if the MiSys service exists. The MIVI background
-service delivers the final image to the camera app; the app's own SELinux
-domain grants it access to the camera services. The standalone HyperOS
-MiSys service and its vendor storage access are not part of this port.
-The app remains a privileged app with Android's standard
-`privapp_data_file` label, which is needed for Xiaomi's downloadable
-camera modules.
+The patches target MiuiCamera 6.7.000620.4 (670006204). They select
+Android runtime permissions when Security Center is missing, set the
+camera client name in both request builders and the MIVI receiver, and
+skip the LUT write probe when MiSys is absent. The build signs MiuiCamera
+with the platform certificate and assigns a dedicated SELinux domain.
 
-The HAL advertises binned pixel arrays but also delivers a 3248×2448 telephoto
-RAW16 crop and an 8192×6144 main-camera RAW16 frame. For these two exact
-geometries and byte counts, the app supplies matching geometry on a private
-copy of the metadata passed to DngCreator. The frame, capture result and
-the HAL's advertised metadata stay intact.
-See also the device-specific RAW analysis in the
-[houji MiuiCamera port](https://github.com/spundone/houji-miuicamera-port/blob/main/docs/how-it-works.md).
+On a firmware update, recheck the smali targets and both JNI calls to
+`lockImageFromBuffer`. OS4 passes a final false argument that the
+LineageOS 24 library omits. Keep ELF checks enabled.
 
-Ultra RAW uses a second pass through Xiaomi's offline system cameras. The
-adapter in `hal/` publishes their stock RAW16 output sizes. On the rear SAT
-camera it also exposes the private preview sizes listed by the stock zoom map.
-This keeps the navigation preview at its requested size when zooming past 20×.
-Both providers
-load houji's camera shim for 60 fps recording. Only the optional provider
-loads this adapter.
-No AOSP camera framework patch or additional SELinux access is needed.
-Check the CamX metadata conversion ABI when updating firmware.
+The existing manet provider and camera HAL supply the sensor metadata.
+Test first launch, lens switching, photo delivery, RAW and video recording
+on hardware before release.
+
+Based on [neokoni's houji-camera tree](https://github.com/neokoni/android_device_xiaomi_houji-camera/tree/0d33641)
+and CN MrLin's capture request patches.

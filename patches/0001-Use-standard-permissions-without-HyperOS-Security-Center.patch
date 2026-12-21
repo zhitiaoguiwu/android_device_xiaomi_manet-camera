@@ -1,22 +1,19 @@
-diff --git a/smali_classes4/com/xiaomi/camera/cta/requester/c.smali b/smali_classes4/com/xiaomi/camera/cta/requester/c.smali
---- a/smali_classes4/com/xiaomi/camera/cta/requester/c.smali
-+++ b/smali_classes4/com/xiaomi/camera/cta/requester/c.smali
+diff --git a/smali_classes5/ei/c.smali b/smali_classes5/ei/c.smali
+--- a/smali_classes5/ei/c.smali
++++ b/smali_classes5/ei/c.smali
 @@ -31,7 +31,7 @@
  .end method
  
- .method public static a()Lcom/xiaomi/camera/cta/requester/c$c;
+ .method public static a()Lei/c$c;
 -    .locals 2
 +    .locals 3
  
-     sget-object v0, Lt6/b;->c0:Ljava/lang/String;
+     sget-object v0, LVa/d;->r0:Ljava/lang/String;
  
-@@ -86,6 +86,32 @@
-     invoke-virtual {v0}, Lu7/b;->f0()Z
+@@ -89,6 +89,32 @@
  
-     move-result v0
-+
-+    if-eqz v0, :cond_3
-+
+     if-eqz v0, :cond_3
+ 
 +    invoke-static {}, Lcom/xiaomi/camera/basic/Global;->getContext()Landroid/content/Context;
 +
 +    move-result-object v0
@@ -40,6 +37,9 @@ diff --git a/smali_classes4/com/xiaomi/camera/cta/requester/c.smali b/smali_clas
 +    invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent;I)Landroid/content/pm/ResolveInfo;
 +
 +    move-result-object v0
++
++    if-eqz v0, :cond_3
++
+     sget-object v0, Lei/c$c;->a:Lei/c$c;
  
-     if-eqz v0, :cond_3
- 
+     return-object v0

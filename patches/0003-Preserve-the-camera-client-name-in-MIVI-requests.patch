@@ -6,10 +6,10 @@ client name so its first capture does not remove a session parameter
 and trigger an unnecessary HAL reconfiguration.
 
 ---
-diff --git a/smali_classes5/com/xiaomi/camera/mivi/qcom/MockCameraImageReceiver.smali b/smali_classes5/com/xiaomi/camera/mivi/qcom/MockCameraImageReceiver.smali
---- a/smali_classes5/com/xiaomi/camera/mivi/qcom/MockCameraImageReceiver.smali
-+++ b/smali_classes5/com/xiaomi/camera/mivi/qcom/MockCameraImageReceiver.smali
-@@ -2718,6 +2718,8 @@
+diff --git a/smali_classes4/com/xiaomi/camera/mivi/qcom/MockCameraImageReceiver.smali b/smali_classes4/com/xiaomi/camera/mivi/qcom/MockCameraImageReceiver.smali
+--- a/smali_classes4/com/xiaomi/camera/mivi/qcom/MockCameraImageReceiver.smali
++++ b/smali_classes4/com/xiaomi/camera/mivi/qcom/MockCameraImageReceiver.smali
+@@ -2556,6 +2556,8 @@
  
      move-result-object v2
  

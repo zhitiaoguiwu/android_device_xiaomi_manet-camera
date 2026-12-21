@@ -1,17 +1,16 @@
-diff --git a/smali/A/A0.smali b/smali/A/A0.smali
---- a/smali/A/A0.smali
-+++ b/smali/A/A0.smali
-@@ -58,6 +58,13 @@
-     const/4 v1, 0x0
+diff --git a/smali/F1/J0.smali b/smali/F1/J0.smali
+--- a/smali/F1/J0.smali
++++ b/smali/F1/J0.smali
+@@ -508,6 +508,12 @@
+     invoke-virtual {v0}, LTe/c;->n2()Z
  
-     if-nez p0, :cond_1
+     move-result v0
 +
-+    # The vendor LUT probe is only meaningful on systems with MiSys.
-+    invoke-static {}, LTa/a;->f()V
++    if-eqz v0, :cond_9
 +
-+    sget-object p0, LTa/a;->a:LGj/a;
++    invoke-static {}, Lzn/a;->g()V
 +
-+    if-eqz p0, :cond_1
++    sget-object v0, Lzn/a;->a:Lvendor/xiaomi/hardware/misys/common/IMiSysImpl;
  
-     sget-boolean p0, Lk6/c;->a:Z
+     if-eqz v0, :cond_9
  

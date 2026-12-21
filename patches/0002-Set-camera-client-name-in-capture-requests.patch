@@ -1,27 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: CN MrLin <cnmrlin@users.noreply.github.com>
 Date: Thu, 13 Aug 2026 08:30:00 +0800
-Subject: [PATCH] MiuiCamera: Provide Leica camera client name
+Subject: [PATCH] Preserve client name in both OS4 request builders
 
----
- smali/y9/b.smali                                      |  2 ++
- smali/com/android/camera/compat/LeicaClientName.smali | 63 +++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 65 insertions(+)
- create mode 100644 smali/com/android/camera/compat/LeicaClientName.smali
-
-diff --git a/smali/y9/b.smali b/smali/y9/b.smali
-index 2d33c586..ec5a94c2 100644
---- a/smali/y9/b.smali
-+++ b/smali/y9/b.smali
-@@ -96,6 +96,8 @@
- 
-     monitor-exit p2
- 
-+    invoke-static {p0}, Lcom/android/camera/compat/LeicaClientName;->a(Landroid/hardware/camera2/CaptureRequest$Builder;)V
-+
-     return-object p0
- 
-     :catchall_0
 diff --git a/smali/com/android/camera/compat/LeicaClientName.smali b/smali/com/android/camera/compat/LeicaClientName.smali
 new file mode 100644
 index 00000000..11111111
@@ -91,5 +72,27 @@ index 00000000..11111111
 +        0x0t
 +    .end array-data
 +.end method
--- 
-2.54.0
+diff --git a/smali_classes4/Eh/b.smali b/smali_classes4/Eh/b.smali
+--- a/smali_classes4/Eh/b.smali
++++ b/smali_classes4/Eh/b.smali
+@@ -93,6 +93,8 @@
+ 
+     monitor-exit p2
+ 
++    invoke-static {p0}, Lcom/android/camera/compat/LeicaClientName;->a(Landroid/hardware/camera2/CaptureRequest$Builder;)V
++
+     return-object p0
+ 
+     :catchall_0
+diff --git a/smali_classes3/pa/b0.smali b/smali_classes3/pa/b0.smali
+--- a/smali_classes3/pa/b0.smali
++++ b/smali_classes3/pa/b0.smali
+@@ -204,6 +204,8 @@
+ 
+     :cond_6
+     monitor-exit p2
++
++    invoke-static {p1}, Lcom/android/camera/compat/LeicaClientName;->a(Landroid/hardware/camera2/CaptureRequest$Builder;)V
+ 
+     iput-object p1, p0, Lpa/b0;->b:Landroid/hardware/camera2/CaptureRequest$Builder;
+ 
