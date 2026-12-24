@@ -11,6 +11,15 @@ bluetooth_domain(manet_camera_app)
 hal_client_domain(manet_camera_app, hal_aidlbgservice)
 hal_client_domain(manet_camera_app, vendor_hal_camerapostproc_xiaomi)
 
+# Match the SM8650 priv_app clients. FastRPC probes /vendor/dsp before
+# using the DSP service, which owns access to the secure device node.
+hal_client_domain(manet_camera_app, vendor_hal_dspmanager)
+hal_client_domain(manet_camera_app, vendor_hal_qspmhal)
+allow manet_camera_app adsprpcd_file:dir { getattr search };
+
+# Recording checks ro.vendor.audio.zoom.type and vendor.audio.compress_capture.*.
+get_prop(manet_camera_app, vendor_audio_prop)
+
 get_prop(manet_camera_app, vendor_camera_sensor_prop)
 get_prop(manet_camera_app, vendor_camera_p3enable_prop)
 get_prop(manet_camera_app, vendor_displayfeature_prop)
