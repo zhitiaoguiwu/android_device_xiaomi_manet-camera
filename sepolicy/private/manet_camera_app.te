@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+
+app_domain(manet_camera_app)
+priv_app_domain(manet_camera_app)
+net_domain(manet_camera_app)
+bluetooth_domain(manet_camera_app)

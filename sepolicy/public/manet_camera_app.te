@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: Apache-2.0
+
+type manet_camera_app, domain, coredomain;
